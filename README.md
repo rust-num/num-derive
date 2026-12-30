@@ -35,6 +35,18 @@ enum Color {
 }
 ```
 
+To call the derived trait methods, bring the traits from `num_traits` into scope
+in the module where the methods are called. Deriving the traits does not import
+them for method calls.
+
+```rust
+use num_traits::{FromPrimitive, ToPrimitive};
+
+assert!(matches!(Color::from_u64(1), Some(Color::Blue)));
+assert!(matches!(Color::from_u64(3), None));
+assert_eq!(Color::Green.to_u64(), Some(2));
+```
+
 ## Releases
 
 Release notes are available in [RELEASES.md](RELEASES.md).
